@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chi Tiết Xe</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">CarMaRaus</div>
+        <nav>
+            <ul>
+                <li><a href="../index.html">Trang chủ</a></li>
+                <li><a href="#">Xe nổi bật</a></li>
+                <li><a href="#">Liên hệ</a></li>
+                <li><a href="#">Đăng nhập</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="product-detail">
+        <div id="car-info">
+            <!-- Thông tin xe sẽ được chèn bằng JavaScript -->
+        </div>
+        <button onclick="addToCart()">Thêm vào giỏ hàng</button>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CarShop. Bản quyền thuộc về nhóm phát triển.</p>
+    </footer>
+
+    <script>
+        // Danh sách sản phẩm mẫu
+        const cars = {
+            1: {
+                name: "McLaren 720S Spider",
+                price: "70 triệu VNĐ",
+                description: "Xe thể thao mui trần mạnh mẽ với động cơ V8 4.0L Twin-Turbo, tăng tốc 0–100km/h trong 2.8s.",
+                image: "../img/car1.avif"
+            },
+            2: {
+                name: "Rolls-Royce Phantom Scintilla",
+                price: "85 triệu VNĐ",
+                description: "Dòng xe sang trọng bậc nhất với thiết kế đẳng cấp, nội thất da cao cấp và công nghệ hiện đại.",
+                image: "../img/car2.jfif"
+            }
+        };
+
+        function getCarId() {
+            const params = new URLSearchParams(window.location.search);
+            return params.get("id");
+        }
+
+        function loadCarDetail() {
+            const carId = getCarId();
+            const car = cars[carId];
+
+            if (!car) {
+                document.getElementById("car-info").innerHTML = "<p>Xe không tồn tại!</p>";
+                return;
+            }
+
+            document.getElementById("car-info").innerHTML = `
+                <img src="${car.image}" alt="${car.name}" style="width: 400px;">
+                <h2>${car.name}</h2>
+                <p><strong>Giá:</strong> ${car.price}</p>
+                <p><strong>Mô tả:</strong> ${car.description}</p>
+            `;
+        }
+
+        function addToCart() {
+            alert("Xe đã được thêm vào giỏ hàng (giả lập).");
+        }
+
+        loadCarDetail();
+    </script>
+</body>
+</html>

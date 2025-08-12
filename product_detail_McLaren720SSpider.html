@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>McLaren 720S Spider</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #fff;
+      color: #333;
+    }
+
+    /* Thanh điều hướng */
+    .navbar {
+      background-color: #000;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .navbar a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .navbar a:hover {
+      color: #ff6f00;
+    }
+
+    .container {
+      display: flex;
+      padding: 40px;
+      gap: 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery {
+      flex: 1;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 8px;
+      height: auto;
+    }
+
+    .thumbnails {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .info {
+      flex: 1;
+    }
+
+    .price {
+      font-size: 26px;
+      color: red;
+      margin-top: 10px;
+    }
+
+    .price del {
+      color: gray;
+      font-size: 18px;
+      margin-left: 10px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      background: #000;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background: #ff6f00;
+    }
+
+    .color-options {
+      margin-top: 20px;
+    }
+
+    .color-button {
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1px solid #ccc;
+      margin-right: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .color-button.active {
+      background: #000;
+      color: #fff;
+    }
+
+    .details {
+      margin-top: 30px;
+    }
+
+    .details h3 {
+      margin-top: 20px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Thanh điều hướng -->
+<div class="navbar">
+  <h1>Trang xe McLaren</h1>
+  <div>
+    <a href="index.html">Trang chính</a>
+    <a href="#">Sản phẩm</a>
+    <a href="cart.html">Giỏ hàng</a>
+    <a href="#">Liên hệ</a>
+  </div>
+</div>
+
+<div class="container">
+  <div class="gallery">
+    <img id="mainImage" src="img/car1.avif" alt="McLaren 720S Spider">
+  </div>
+
+  <div class="info">
+    <h1>McLaren 720S Spider</h1>
+    <div class="price">8.193.150.000vnđ <del>8.843.400.000vnđ</del></div>
+
+    <div class="color-options">
+      <strong>Chọn màu:</strong><br><br>
+      <span class="color-button active" data-img="img/mclaren720sspider_xanhden.jfif">Xanh Đen</span>
+      <span class="color-button" data-img="img/mclaren720sspider_XanhNgoc.jfif">Xanh Ngọc</span>
+      <span class="color-button" data-img="img/mclaren720sspider_DenNham.jfif">Đen Nhám</span>
+    </div>
+
+    <div style="display: flex; gap: 10px; margin-top: 20px;">
+      <button id="consultBtn" class="btn">Yêu cầu tư vấn</button>
+      <button id="addToCartBtn" class="btn" style="background: green;">Thêm vào giỏ hàng</button>
+    </div>
+
+    <div class="details">
+      <h3>Thông số kỹ thuật</h3>
+      <table>
+        <tr><td>Động cơ</td><td>4.0L V8 Twin-Turbo</td></tr>
+        <tr><td>Công suất</td><td>710 mã lực</td></tr>
+        <tr><td>Tăng tốc 0–100km/h</td><td>2.9 giây</td></tr>
+        <tr><td>Hộp số</td><td>7 cấp ly hợp kép</td></tr>
+        <tr><td>Tốc độ tối đa</td><td>341 km/h</td></tr>
+        <tr><td>Trọng lượng</td><td>1.332 kg</td></tr>
+      </table>
+
+      <h3>Tính năng nổi bật</h3>
+      <ul>
+        <li>Mái xếp điện, mở trong 11 giây</li>
+        <li>Hệ thống treo chủ động Proactive II</li>
+        <li>Màn hình HUD & đồng hồ lật</li>
+        <li>Camera 360° và cảm biến xung quanh</li>
+      </ul>
+
+      <h3>Chính sách & hỗ trợ</h3>
+      <ul>
+        <li>Bảo hành 3 năm không giới hạn km</li>
+        <li>Miễn phí bảo dưỡng 2 năm đầu</li>
+        <li>Hỗ trợ đăng ký, biển số</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  const colorButtons = document.querySelectorAll('.color-button');
+  const mainImage = document.getElementById('mainImage');
+  let selectedColor = document.querySelector('.color-button.active').textContent;
+
+  // Đổi màu xe
+  colorButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      colorButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      const newImage = button.getAttribute('data-img');
+      mainImage.src = newImage;
+      selectedColor = button.textContent;
+    });
+  });
+
+  // Nút yêu cầu tư vấn
+  document.getElementById('consultBtn').addEventListener('click', () => {
+    alert("Chúng tôi sẽ liên hệ tư vấn cho bạn sớm nhất!");
+  });
+
+  // Nút thêm vào giỏ hàng
+  document.getElementById('addToCartBtn').addEventListener('click', () => {
+    const product = {
+      name: "McLaren 720S Spider",
+      price: 8193150000,
+      color: selectedColor,
+      image: mainImage.src,
+      quantity: 1
+    };
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.push(product);
+    localStorage.setItem('cart', JSON.stringify(cart));
+
+    alert("Xe đã được thêm vào giỏ hàng!");
+  });
+</script>
+
+</body>
+</html>

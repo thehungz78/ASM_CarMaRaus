@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giỏ hàng - CarMaRaus</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f4f4;
+    }
+
+    table {
+      width: 90%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      padding: 12px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    img {
+      width: 120px;
+      border-radius: 6px;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    .delete-btn {
+      background: red;
+      color: #fff;
+    }
+    .detail-btn {
+      background: #000;
+      color: #fff;
+    }
+    .delete-btn:hover {
+      background: darkred;
+    }
+    .detail-btn:hover {
+      background: #ff6f00;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">CarMaRaus</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="#">Xe nổi bật</a></li>
+            <li><a href="cart.html">Giỏ hàng</a></li>
+            <li><a href="#">Liên hệ</a></li>
+            <li><a href="#">Đăng nhập</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- Bảng giỏ hàng -->
+<table>
+  <thead>
+    <tr>
+      <th>Ảnh</th>
+      <th>Tên xe</th>
+      <th>Màu</th>
+      <th>Giá</th>
+      <th>Hành động</th>
+    </tr>
+  </thead>
+  <tbody id="cartItems">
+    <!-- Render từ JS -->
+  </tbody>
+</table>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  function renderCart() {
+    const cartTable = document.getElementById('cartItems');
+    cartTable.innerHTML = '';
+
+    cart.forEach((item, index) => {
+      const row = document.createElement('tr');
+
+      row.innerHTML = `
+        <td><img src="${item.image}" alt="${item.name}"></td>
+        <td>${item.name}</td>
+        <td>${item.color}</td>
+        <td>${item.price.toLocaleString()} VNĐ</td>
+        <td>
+          <button class="detail-btn" onclick="viewDetail('${item.name}')">Xem chi tiết</button>
+          <button class="delete-btn" onclick="removeItem(${index})">Xoá</button>
+        </td>
+      `;
+
+      cartTable.appendChild(row);
+    });
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  function viewDetail(name) {
+    if (name === "McLaren 720S Spider") {
+      window.location.href = "product_detail_McLaren720SSpider.html";
+    } else if (name === "Rolls-Royce Phantom Scintilla") {
+      window.location.href = "product_detail_RollsRoycePhantomScintilla.html";
+    } else if (name === "Toyota Camry") {
+      window.location.href = "product_detail_ToyotaCamry.html";
+    }
+    // thêm các mẫu xe khác tương tự ở đây
+  }
+
+  renderCart();
+</script>
+
+</body>
+</html>
